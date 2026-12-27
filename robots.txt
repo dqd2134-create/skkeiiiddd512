@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /data/deals.json
+Disallow: /out/
+Disallow: /scripts/
+
+Sitemap: https://reviewcut.kr/sitemap.xml

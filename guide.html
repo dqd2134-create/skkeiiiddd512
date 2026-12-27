@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리뷰컷 기준 — 100·500·1000컷은 어떻게 정해지나 | 리뷰컷</title>
+<meta name="description" content="리뷰컷의 100·500·1000컷 기준, 리뷰 수를 보는 이유, 단가 계산법, 가격 표기 규칙과 갱신 주기를 정리했습니다.">
+<link rel="canonical" href="https://reviewcut.kr/guide.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="logo" href="/">리뷰컷 <small>100·500·1000</small></a>
+  <nav class="top"><a href="/">오늘의 목록</a><a href="about.html">소개</a><a href="privacy.html">개인정보</a></nav>
+</header>
+<main class="wrap">
+  <div class="page-head">
+    <h1>리뷰컷 기준</h1>
+    <p>어떤 상품이 올라오고, 어떤 상품이 빠지는지 정리했어요.</p>
+  </div>
+
+  <section class="section">
+    <h2>1. 컷(cut)이란</h2>
+    <p>리뷰컷은 상품의 <strong>리뷰 수</strong>를 기준으로 목록을 나눠요. 리뷰가 적은 상품은 사진만 보고 고르기 어렵고, 리뷰가 쌓인 상품은 실제 사용 후기를 확인하고 고를 수 있어요. 그래서 최소 기준을 <strong>리뷰 100개</strong>로 두고, 그 아래 상품은 아예 목록에 넣지 않아요.</p>
+    <table>
+      <tr><th>탭</th><th>기준</th><th>이런 상품이 걸려요</th></tr>
+      <tr><td>100컷+</td><td>리뷰 100개 이상</td><td>입문·신상품, 계절 상품</td></tr>
+      <tr><td>500컷+</td><td>리뷰 500개 이상</td><td>한두 달 꾸준히 팔린 상품</td></tr>
+      <tr><td>1000컷+</td><td>리뷰 1,000개 이상</td><td>생필품·베스트 상위 상품</td></tr>
+    </table>
+    <p class="note">리뷰 수는 2026년 12월 기준 각 판매처 상품 페이지에 표시된 개수를 수집한 값이에요. 판매처 사정에 따라 표시값은 조금씩 달라질 수 있어요.</p>
+  </section>
+
+  <section class="section">
+    <h2>2. 리뷰 수를 왜 기준으로 삼나</h2>
+    <ul>
+      <li><strong>후기가 쌓인 상품 = 배송·품질 리스크가 상대적으로 낮음</strong>: 리뷰 1,000개가 넘는 상품은 포장·배송·하자 사례가 이미 다 드러난 뒤예요.</li>
+      <li><strong>할인율이 커도 리뷰가 없으면 제외</strong>: 리뷰 100개 미만 상품은 할인율이 70%여도 목록에 올리지 않아요.</li>
+      <li><strong>평점·순위를 같이 표시</strong>: 리뷰 수만 많고 평점이 낮은 상품을 걸러내기 위해 평점과 판매 순위(있을 때)를 카드 한 줄에 같이 적어요.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>3. 가격·할인율 읽는 법</h2>
+    <ul>
+      <li><strong>표시 가격</strong>: 수집 시점의 판매가예요. 카드 할인, 즉시할인 쿠폰이 적용된 기준가일 수 있어요.</li>
+      <li><strong>정가(취소선)</strong>: 판매처가 표시한 원래 가격이에요. 정가가 비정상적으로 높게 잡힌 경우도 있으니, 취소선 가격보다 <strong>같은 상품의 최근 시세</strong>와 비교해 보는 게 정확해요.</li>
+      <li><strong>절약액</strong>: 정가 − 판매가예요. 카드 즉시할인·쿠폰을 쓰면 더 내려갈 수 있어요.</li>
+      <li><strong>단가</strong>: 용량·수량이 적힌 상품(예: 795g×3팩, 100매×10개)은 상품명에서 총량을 계산해 같은 상품끼리 비교할 수 있어요. 795g×3팩이면 2,385g 기준으로 단위 무게당 가격을 비교하는 식이에요.</li>
+    </ul>
+    <p>가격과 재고는 수시로 바뀌어요. 표시된 가격은 <strong>수집 시점 기준</strong>이고, 결제 직전 판매처 체크아웃 화면의 금액을 기준으로 확인하는 게 가장 정확해요.</p>
+  </section>
+
+  <section class="section">
+    <h2>4. 상품은 어디서 모으고 언제 갱신하나</h2>
+    <table>
+      <tr><th>판매처</th><th>수집 방식</th><th>갱신</th></tr>
+      <tr><td>오늘의집</td><td>인기상품 랭킹 자동수집</td><td>매일 09시·18시</td></tr>
+      <tr><td>올리브영</td><td>판매랭킹 + 상세 리뷰 수·평점</td><td>매일 09시·18시</td></tr>
+      <tr><td>여기어때</td><td>국내숙소 목록 + 최저가 객실</td><td>매일 09시·18시</td></tr>
+      <tr><td>쿠팡</td><td>공식 Open API (골드박스·카테고리 베스트)</td><td>매일 09시·18시</td></tr>
+      <tr><td>토스 쇼핑 쉐어</td><td>운영자가 확인한 공유 상품 (48시간 유지)</td><td>수동</td></tr>
+      <tr><td>네이버 브랜드커넥트·여행커넥트</td><td>운영자가 확인한 상품 (7~14일 유지)</td><td>수동</td></tr>
+    </table>
+    <p>같은 상품이 여러 판매처에 있으면 판매처별로 따로 보여줘요. 한 번 올라온 상품은 3일 동안 메인 픽에서 빠지고, 7일 뒤에는 자동으로 목록에서 내려가요. 오늘의 픽은 고가·고할인 상품 1개, 생필품 2개, 다른 판매처 1개를 기본으로 골라요.</p>
+  </section>
+
+  <section class="section">
+    <h2>5. 광고와 제휴 고지</h2>
+    <p>리뷰컷의 링크는 대부분 제휴 링크예요. 링크를 통해 구매가 이뤄지면 판매처의 제휴 프로그램에서 일정 수수료를 받고, 이 수수료로 수집·서버 비용을 충당해요. <strong>가격은 이용자가 직접 판매처에서 결제하는 금액과 같아요.</strong></p>
+    <p>사이트의 광고 영역에는 Google AdSense 광고가 들어갈 수 있어요. 광고 영역은 상품 카드와 별도의 박스로 분리되어 있고, 상품 버튼과 섞이지 않아요. 자세한 쿠키 사용은 <a href="privacy.html">개인정보처리방침</a>을 확인해 주세요.</p>
+  </section>
+
+  <section class="section faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>리뷰 수는 줄어들지 않나요?</summary><p>판매처가 품절·삭제한 리뷰를 정리해 숫자가 조금 줄 수 있어요. 리뷰 수가 줄어 500컷 상품이 100컷으로 내려가면 목록의 배지도 같이 내려가요.</p></details>
+    <details><summary>로그인 없이도 볼 수 있나요?</summary><p>네. 리뷰컷은 로그인·회원가입 없이 모든 목록을 볼 수 있어요. 개인정보를 따로 받지 않아요.</p></details>
+    <details><summary>내가 본 상품이 오늘 목록에서 사라졌어요</summary><p>가격이 바뀌거나, 품절되거나, 올린 지 7일이 지나면 자동으로 내려가요. 오늘의 픽은 하루 두 번 다시 계산돼요.</p></details>
+    <details><summary>할인율이 제일 높은 상품이 맨 위인가요?</summary><p>기본 정렬은 할인율이 높은 순, 그다음 리뷰가 많은 순이에요. 탭을 바꾸면 컷 기준으로 다시 걸러져요.</p></details>
+    <details><summary>오픈채팅방은 있나요?</summary><p>실시간 딜 알림방은 준비 중이에요. 열리면 사이트 상단에 입장 버튼이 생겨요.</p></details>
+  </section>
+</main>
+<footer class="site">
+  <div class="links"><a href="/">홈</a><a href="guide.html">컷 기준</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></div>
+  <p>쿠팡파트너스·네이버·올리브영·오늘의집·여기어때·토스쇼핑 쉐어 등 제휴 활동의 일환으로 수수료를 받을 수 있습니다. 가격·재고는 바뀔 수 있어요.</p>
+  <p>© 리뷰컷 reviewcut.kr</p>
+</footer>
+</body>
+</html>

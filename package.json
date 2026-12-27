@@ -1,0 +1,17 @@
+{
+  "name": "reviewcut",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "auto": "node scripts/auto_collect.mjs",
+    "collect": "node scripts/collect.mjs",
+    "collect:apply": "node scripts/collect.mjs --apply",
+    "add": "node scripts/add_manual.mjs",
+    "pick": "node scripts/pick.mjs",
+    "daily": "node scripts/auto_collect.mjs && node scripts/collect.mjs --apply && node scripts/pick.mjs",
+    "draft": "node scripts/draft.mjs",
+    "threads:dry": "node scripts/threads_post.mjs",
+    "threads:post": "node scripts/threads_post.mjs --post"
+  }
+}

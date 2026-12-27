@@ -1,0 +1,3 @@
+# Google AdSense 승인 후 adsenseClient(ca-pub-…)를 site.config.json 에 넣고
+# 아래 주석을 지운 뒤 발급된 게시자 ID로 교체하세요.
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

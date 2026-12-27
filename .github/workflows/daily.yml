@@ -1,0 +1,95 @@
+name: 리뷰컷 일일 수집·선별 (아침·저녁 KST)
+
+on:
+  schedule:
+    # KST 09:17~10:47 / 18:17~19:47 — 30분 간격 4회씩, 중복 가드로 실제 1회만 실행
+    - cron: "17 0 * * *"
+    - cron: "47 0 * * *"
+    - cron: "17 1 * * *"
+    - cron: "47 1 * * *"
+    - cron: "17 9 * * *"
+    - cron: "47 9 * * *"
+    - cron: "17 10 * * *"
+    - cron: "47 10 * * *"
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "data/items.json 에 반영할까요? (false면 미리보기만)"
+        type: boolean
+        default: true
+      post:
+        description: "스레드에도 게시할까요?"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reviewcut-daily
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # 예약 실행 중복 가드: 이번 구간(09시~ / 18시~ KST)에 이미 커밋했으면 skip
+      - name: 중복 갱신 막기
+        id: guard
+        run: |
+          last=$(git log -1 --format=%ct --grep='리뷰컷 일일 갱신' -- data/items.json || true)
+          h=$(TZ=Asia/Seoul date +%H); h=$((10#$h))
+          if [ $h -ge 18 ]; then start=$(TZ=Asia/Seoul date -d 'today 18:00' +%s)
+          elif [ $h -ge 9 ]; then start=$(TZ=Asia/Seoul date -d 'today 09:00' +%s)
+          else start=$(TZ=Asia/Seoul date -d 'yesterday 18:00' +%s); fi
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$last" ] && [ "$last" -ge "$start" ]; then
+            echo "이번 구간에 이미 갱신해서 건너뜀"; echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: 자동수집 (오늘의집·올리브영·여기어때)
+        if: ${{ steps.guard.outputs.skip != 'true' }}
+        run: xvfb-run -a node scripts/auto_collect.mjs || node scripts/auto_collect.mjs || true
+      - name: 수집 (쿠팡 API + 자동/반자동 피드)
+        if: ${{ steps.guard.outputs.skip != 'true' }}
+        env:
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
+          COUPANG_SUB_ID: ${{ secrets.COUPANG_SUB_ID }}
+        run: node scripts/collect.mjs ${{ (github.event_name == 'schedule' || inputs.apply == true) && '--apply' || '' }}
+      - name: 오늘의 픽 + 카드/스레드 글 생성
+        if: ${{ steps.guard.outputs.skip != 'true' }}
+        run: node scripts/pick.mjs
+      - name: 스레드 게시 (토큰 있고 요청/예약일 때)
+        if: ${{ steps.guard.outputs.skip != 'true' && (github.event_name == 'schedule' || inputs.post == true) }}
+        env:
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_MAX: "2"
+        run: |
+          if [ -z "$THREADS_ACCESS_TOKEN" ]; then echo "스레드 토큰 없음 → 미리보기만"; node scripts/threads_post.mjs; else node scripts/threads_post.mjs --post --max 2; fi
+      - name: 결과 보관
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reviewcut-today
+          path: |
+            preview/
+            out/
+          if-no-files-found: ignore
+      - name: 커밋
+        if: ${{ steps.guard.outputs.skip != 'true' && (github.event_name == 'schedule' || inputs.apply == true) }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/items.json data/deals.json data/auto/ out/
+          git diff --cached --quiet && exit 0
+          git commit -m "리뷰컷 일일 갱신 ($(TZ=Asia/Seoul date +%F))"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

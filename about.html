@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리뷰컷 소개 — 만든 이유와 운영 방식 | 리뷰컷</title>
+<meta name="description" content="리뷰컷은 리뷰 100·500·1000개를 넘긴 상품만 골라 모은 할인 목록 사이트입니다. 만든 이유와 운영 방식, 편집 원칙을 소개합니다.">
+<link rel="canonical" href="https://reviewcut.kr/about.html">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site">
+  <a class="logo" href="/">리뷰컷 <small>100·500·1000</small></a>
+  <nav class="top"><a href="/">오늘의 목록</a><a href="guide.html">컷 기준</a><a href="privacy.html">개인정보</a></nav>
+</header>
+<main class="wrap">
+  <div class="page-head">
+    <h1>리뷰컷 소개</h1>
+    <p>리뷰가 쌓인 상품만, 오늘의 가격으로.</p>
+  </div>
+
+  <section class="section">
+    <h2>만든 이유</h2>
+    <p>할인 목록은 많은데, "이거 진짜 괜찮은 상품인가?"를 판단할 재료가 없는 경우가 많아요. 할인율 70%짜리 상품도 리뷰가 3개면 그냥 넘어가고 싶을 때가 많습니다. 리뷰컷은 <strong>리뷰 수</strong>를 최소한의 안전장치로 두고, 리뷰 100개·500개·1,000개를 넘긴 상품만 골라 보여줘요.</p>
+    <p>여기에 판매가·정가·절약액·평점·판매 순위를 한 카드에 같이 적어서, 링크를 누르기 전에 판단할 수 있게 했어요.</p>
+  </section>
+
+  <section class="section">
+    <h2>운영 방식</h2>
+    <div class="grid3">
+      <div class="box"><b>자동 수집</b><span>오늘의집·올리브영·여기어때 랭킹과 쿠팡 Open API를 하루 두 번(09시·18시) 모아요.</span></div>
+      <div class="box"><b>자동 선별</b><span>리뷰 100개 미만 제외, 최근 3일 중복 제외. 고가 1 · 생필품 2 · 다른 판매처 1로 균형을 잡아요.</span></div>
+      <div class="box"><b>수동 검수</b><span>토스 쇼핑 쉐어·네이버 브랜드/여행커넥트처럼 API가 없는 제휴 상품은 운영자가 직접 확인해 넣어요.</span></div>
+    </div>
+    <p>사이트는 정적 페이지로 돌아가고, 서버에 개인정보를 저장하지 않아요. 데이터는 깃허브 저장소에 공개되고, 자동 갱신 스크립트가 매일 같은 시간에 돌아요.</p>
+  </section>
+
+  <section class="section">
+    <h2>편집 원칙</h2>
+    <ul>
+      <li><strong>리뷰 없는 상품은 올리지 않아요.</strong> 할인율이 아무리 높아도 리뷰 100개 미만은 목록에서 빠져요.</li>
+      <li><strong>제휴 여부를 숨기지 않아요.</strong> 모든 카드와 페이지에 제휴 고지 문구를 붙이고, 광고 영역은 상품 카드와 떨어뜨려 놓았어요.</li>
+      <li><strong>가격은 수집 시점 기준이라고 적어요.</strong> "최저가 보장" 같은 문구는 쓰지 않아요. 쿠폰·카드 할인에 따라 결제가가 달라질 수 있어요.</li>
+      <li><strong>추측으로 쓰지 않아요.</strong> 카드의 설명은 수집한 데이터(리뷰 수·평점·순위·정가)에서만 만들어요.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>수익원과 운영 비용</h2>
+    <p>리뷰컷은 쿠팡파트너스, 네이버 브랜드커넥트·여행커넥트, 올리브영 쇼핑 큐레이터, 오늘의집 큐레이터, 여기어때 마케팅 파트너, 토스 쇼핑 쉐어 등 제휴 프로그램의 링크를 통해 수수료를 받아요. 사이트 운영 비용은 도메인과 무료 호스팅으로 거의 들지 않고, 수수료는 수집·검수 시간을 충당하는 데 쓰여요.</p>
+  </section>
+
+  <section class="section">
+    <h2>문의</h2>
+    <p>상품 정정 요청, 제휴·제보 문의는 <span id="contact">사이트 오픈채팅방 오픈 후 안내</span>로 보내 주세요. 잘못 올라간 가격이나 품절 상품 제보는 빠르게 반영할게요.</p>
+  </section>
+</main>
+<footer class="site">
+  <div class="links"><a href="/">홈</a><a href="guide.html">컷 기준</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></div>
+  <p>쿠팡파트너스·네이버·올리브영·오늘의집·여기어때·토스쇼핑 쉐어 등 제휴 활동의 일환으로 수수료를 받을 수 있습니다. 가격·재고는 바뀔 수 있어요.</p>
+  <p>© 리뷰컷 reviewcut.kr</p>
+</footer>
+<script>
+fetch("site.config.json").then((r) => r.json()).then((c) => {
+  const el = document.getElementById("contact");
+  const parts = [];
+  if (c.contactEmail) parts.push(`이메일 <a href="mailto:${c.contactEmail}">${c.contactEmail}</a>`);
+  if (c.kakaoUrl) parts.push(`<a href="${c.kakaoUrl}" target="_blank" rel="noopener">오픈채팅방</a>`);
+  if (parts.length) el.innerHTML = parts.join(" 또는 ") + " 로 보내 주세요.";
+}).catch(() => {});
+</script>
+</body>
+</html>
