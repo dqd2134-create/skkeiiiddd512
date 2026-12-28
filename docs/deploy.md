@@ -85,3 +85,14 @@ cd C:\Users\dqd21\.superbot\spaces\sp_my5lbjcczxs8lb\work\reviewcut
 - 작업 스케줄러: `ReviewCut Auto AM` 08:50 / `ReviewCut Auto PM` 17:50 → `run_daily.cmd` → 로그 `out/auto.log`
 - 수동 1회: `cd reviewcut; npm run daily`
 - GitHub Actions: `.github/workflows/daily.yml` — 첫 push 후부터 KST 09시대·18시대 자동 (Secrets 없으면 쿠팡만 이전 수집분 유지)
+
+## 9. HTTPS — Cloudflare 프록시로 켜둠 (모바일 접속)
+
+GitHub Pages 커스텀 도메인 인증서(`*.github.io` 대체 인증서)가 아직 발급되지 않아 `https://reviewcut.kr`가 TLS 오류로 막혔음 →
+Cloudflare DNS에서 `reviewcut.kr` A 4개·`www` CNAME을 **프록시(주황 구름) ON** + SSL/TLS **Full** + **Always Use HTTPS ON**으로 전환.
+
+- 이제 `http://reviewcut.kr` → 301 → `https://reviewcut.kr` (엣지 인증서: CN=`reviewcut.kr`, SAN `*.reviewcut.kr`)
+- `go.reviewcut.kr`은 Pages 프로젝트(`reviewcut-go`)라 원래 Cloudflare 인증서로 HTTPS 동작
+- GitHub Pages 자체 인증서가 나중에 발급되면 SSL/TLS를 **Full (strict)** 로 올려도 됨
+- PC 로컬 DNS 캐시 때문에 프록시 전환 직후 몇 분간 옛 GitHub IP가 남을 수 있음(관리자 권한 없이 flushdns 불가 → TTL 300초 뒤 해소)
+
