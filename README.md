@@ -101,3 +101,9 @@ node scripts/add_manual.mjs yeogi "<여기어때 제휴 링크>" "부산 해운�
 - 카톡 자동 발송은 넣지 않음 — `out/cards/`의 문구를 복사해 수동 발송.
 - 매 딜 카드에 대가성 고지 문구 유지.
 - 각 쇼핑몰 랭킹 페이지 구조가 바뀌면 해당 소스만 실패하고 이전 `data/auto/*.json`을 유지함(파이프라인은 안 멈춤).
+
+## go 단축링크 재배포
+
+- npm run deploy:go → data/deals.json·functions/_middleware.js 를 _cf/go-deploy 에 동기화 후 wrangler pages deploy (reviewcut-go) 실행
+- PC run_daily.cmd(08:50/17:50)에 포함. wrangler 로그인은 이 PC에 저장돼 있음
+
