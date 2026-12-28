@@ -14,7 +14,7 @@
     "platform": "올리브영 쇼핑 큐레이터",
     "note": "올리브영 판매랭킹 자동수집",
     "rank": 1,
-    "addedAt": "2026-12-28T08:50:09.529Z"
+    "addedAt": "2026-12-28T10:41:23.145Z"
   },
   {
     "key": "A000000223414",
@@ -23,7 +23,7 @@
     "price": 9900,
     "orig": 20000,
     "disc": 51,
-    "reviews": 626223,
+    "reviews": 626349,
     "rating": 4.9,
     "img": "https://image.oliveyoung.co.kr/cfimages/cf-goods/uploads/images/thumbnails/400/10/0000/0022/A000000223414133ko.jpg?l=ko",
     "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000223414",
@@ -31,7 +31,7 @@
     "platform": "올리브영 쇼핑 큐레이터",
     "note": "올리브영 판매랭킹 자동수집",
     "rank": 2,
-    "addedAt": "2026-12-28T08:50:10.625Z"
+    "addedAt": "2026-12-28T10:41:24.946Z"
   },
   {
     "key": "A000001003698",
@@ -40,15 +40,15 @@
     "price": 20700,
     "orig": 43000,
     "disc": 52,
-    "reviews": 49010,
-    "rating": 4.8,
+    "reviews": 0,
+    "rating": 0,
     "img": "https://image.oliveyoung.co.kr/cfimages/cf-goods/uploads/images/thumbnails/400/10/0000/0100/A00000100369811ko.jpg?l=ko",
     "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001003698",
     "cat": "beauty",
     "platform": "올리브영 쇼핑 큐레이터",
     "note": "올리브영 판매랭킹 자동수집",
     "rank": 3,
-    "addedAt": "2026-12-28T08:50:11.692Z"
+    "addedAt": "2026-12-28T10:41:43.212Z"
   },
   {
     "key": "A000001004778",
@@ -65,7 +65,41 @@
     "platform": "올리브영 쇼핑 큐레이터",
     "note": "올리브영 판매랭킹 자동수집",
     "rank": 4,
-    "addedAt": "2026-12-28T08:50:12.754Z"
+    "addedAt": "2026-12-28T10:41:45.456Z"
+  },
+  {
+    "key": "A000001004727",
+    "id": "oy_A000001004727",
+    "title": "달바 [하루특가/26년 어워즈/2년 연속 수상] 달바 퍼플 톤업 선크림 50ml+50ml 어워즈 한정기획 (+핑크선26ml)",
+    "price": 31900,
+    "orig": 51000,
+    "disc": 37,
+    "reviews": 18401,
+    "rating": 4.9,
+    "img": "https://image.oliveyoung.co.kr/cfimages/cf-goods/uploads/images/thumbnails/400/10/0000/0100/A00000100472713ko.png?l=ko",
+    "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004727",
+    "cat": "beauty",
+    "platform": "올리브영 쇼핑 큐레이터",
+    "note": "올리브영 판매랭킹 자동수집",
+    "rank": 5,
+    "addedAt": "2026-12-28T10:41:46.695Z"
+  },
+  {
+    "key": "A000001004805",
+    "id": "oy_A000001004805",
+    "title": "라로슈포제 [어워즈] 라로슈포제 시카플라스트 밤 B5+ 100ml (+파우치+시카 토너 50ml+히알루 세럼 3ml)",
+    "price": 30750,
+    "orig": 41000,
+    "disc": 25,
+    "reviews": 39279,
+    "rating": 4.8,
+    "img": "https://image.oliveyoung.co.kr/cfimages/cf-goods/uploads/images/thumbnails/400/10/0000/0100/A00000100480507ko.jpg?l=ko",
+    "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004805",
+    "cat": "beauty",
+    "platform": "올리브영 쇼핑 큐레이터",
+    "note": "올리브영 판매랭킹 자동수집",
+    "rank": 6,
+    "addedAt": "2026-12-28T10:41:48.409Z"
   },
   {
     "key": "A000001009307",
@@ -81,42 +115,8 @@
     "cat": "beauty",
     "platform": "올리브영 쇼핑 큐레이터",
     "note": "올리브영 판매랭킹 자동수집",
-    "rank": 5,
-    "addedAt": "2026-12-28T08:50:13.816Z"
-  },
-  {
-    "key": "A000001004805",
-    "id": "oy_A000001004805",
-    "title": "라로슈포제 [어워즈] 라로슈포제 시카플라스트 밤 B5+ 100ml (+파우치+시카 토너 50ml+히알루 세럼 3ml)",
-    "price": 30750,
-    "orig": 41000,
-    "disc": 25,
-    "reviews": 39279,
-    "rating": 4.8,
-    "img": "https://image.oliveyoung.co.kr/cfimages/cf-goods/uploads/images/thumbnails/400/10/0000/0100/A00000100480509ko.jpg?l=ko",
-    "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004805",
-    "cat": "beauty",
-    "platform": "올리브영 쇼핑 큐레이터",
-    "note": "올리브영 판매랭킹 자동수집",
-    "rank": 6,
-    "addedAt": "2026-12-28T08:50:18.354Z"
-  },
-  {
-    "key": "A000001005421",
-    "id": "oy_A000001005421",
-    "title": "일리윤 [6년연속1위]일리윤 세라마이드 아토 로션 어워즈기획(600ml+334ml기획)",
-    "price": 25000,
-    "orig": 39500,
-    "disc": 37,
-    "reviews": 18702,
-    "rating": 4.9,
-    "img": "https://image.oliveyoung.co.kr/cfimages/cf-goods/uploads/images/thumbnails/400/10/0000/0100/A00000100542101ko.jpg?l=ko",
-    "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005421",
-    "cat": "beauty",
-    "platform": "올리브영 쇼핑 큐레이터",
-    "note": "올리브영 판매랭킹 자동수집",
     "rank": 7,
-    "addedAt": "2026-12-28T08:50:19.445Z"
+    "addedAt": "2026-12-28T10:41:50.177Z"
   },
   {
     "key": "A000001005457",
@@ -133,7 +133,24 @@
     "platform": "올리브영 쇼핑 큐레이터",
     "note": "올리브영 판매랭킹 자동수집",
     "rank": 8,
-    "addedAt": "2026-12-28T08:50:20.553Z"
+    "addedAt": "2026-12-28T10:41:51.917Z"
+  },
+  {
+    "key": "A000001005421",
+    "id": "oy_A000001005421",
+    "title": "일리윤 [6년연속1위]일리윤 세라마이드 아토 로션 어워즈기획(600ml+334ml기획)",
+    "price": 25000,
+    "orig": 39500,
+    "disc": 37,
+    "reviews": 18720,
+    "rating": 4.9,
+    "img": "https://image.oliveyoung.co.kr/cfimages/cf-goods/uploads/images/thumbnails/400/10/0000/0100/A00000100542101ko.jpg?l=ko",
+    "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005421",
+    "cat": "beauty",
+    "platform": "올리브영 쇼핑 큐레이터",
+    "note": "올리브영 판매랭킹 자동수집",
+    "rank": 9,
+    "addedAt": "2026-12-28T10:41:53.706Z"
   },
   {
     "key": "A000001004450",
@@ -142,31 +159,14 @@
     "price": 28900,
     "orig": 39900,
     "disc": 28,
-    "reviews": 93448,
+    "reviews": 93459,
     "rating": 4.8,
     "img": "https://image.oliveyoung.co.kr/cfimages/cf-goods/uploads/images/thumbnails/400/10/0000/0100/A00000100445003ko.jpg?l=ko",
     "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004450",
     "cat": "beauty",
     "platform": "올리브영 쇼핑 큐레이터",
     "note": "올리브영 판매랭킹 자동수집",
-    "rank": 9,
-    "addedAt": "2026-12-28T08:50:21.631Z"
-  },
-  {
-    "key": "A000001005101",
-    "id": "oy_A000001005101",
-    "title": "프레시안 [2026어워즈] 프레시안 에그라이크 크림 블러쉬 어워즈 한정기획",
-    "price": 18600,
-    "orig": 23000,
-    "disc": 19,
-    "reviews": 35139,
-    "rating": 4.8,
-    "img": "https://image.oliveyoung.co.kr/cfimages/cf-goods/uploads/images/thumbnails/400/10/0000/0100/A00000100510109ko.png?l=ko",
-    "url": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005101",
-    "cat": "beauty",
-    "platform": "올리브영 쇼핑 큐레이터",
-    "note": "올리브영 판매랭킹 자동수집",
     "rank": 10,
-    "addedAt": "2026-12-28T08:50:22.686Z"
+    "addedAt": "2026-12-28T10:41:55.026Z"
   }
 ]
