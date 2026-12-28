@@ -52,9 +52,9 @@
 
 ## 세팅 순서 (도메인만 씌우면 끝)
 
-> 로컬 git 저장소·첫 커밋·origin(`https://github.com/dqd2134-create/reviewcut.git`)은 이미 세팅됨. 로그인 후 남은 단계는 [`docs/deploy.md`](docs/deploy.md) 참고.
+> 로컬 git 저장소·첫 커밋·origin(`https://github.com/dqd2134-create/skkeiiiddd512.git`)은 이미 세팅됨. 로그인 후 남은 단계는 [`docs/deploy.md`](docs/deploy.md) 참고.
 
-1. GitHub 저장소 생성(public `dqd2134-create/reviewcut`) → `first_push.cmd` 로 push → Settings > Pages: main / root, Custom domain `reviewcut.kr` (`CNAME` 파일 이미 있음), Enforce HTTPS
+1. GitHub 저장소 생성(public `dqd2134-create/skkeiiiddd512`) → `first_push.cmd` 로 push → Settings > Pages: main / root, Custom domain `reviewcut.kr` (`CNAME` 파일 이미 있음), Enforce HTTPS
 2. Cloudflare DNS(`reviewcut.kr` zone): `A @` → GitHub Pages 4개 IP(DNS only), `CNAME www` → `dqd2134-create.github.io`
 3. Cloudflare Pages 프로젝트: 이 저장소 연결(빌드 명령 없음, 출력 `/`) → Custom domains `go.reviewcut.kr`
 4. Secrets 등록: `COUPANG_ACCESS_KEY`, `COUPANG_SECRET_KEY`(선택 `COUPANG_SUB_ID`), 스레드 쓰면 `THREADS_USER_ID`, `THREADS_ACCESS_TOKEN`

@@ -7,9 +7,9 @@ cd /d "%~dp0"
 "%GIT%" push -u origin main
 if errorlevel 1 (
   echo.
-  echo push 실패 — GitHub 저장소 dqd2134-create/reviewcut 가 만들어졌는지, 로그인이 됐는지 확인하세요.
+  echo push 실패 — GitHub 저장소 dqd2134-create/skkeiiiddd512 가 만들어졌는지, 로그인이 됐는지 확인하세요.
 ) else (
   echo.
-  echo push 완료: https://github.com/dqd2134-create/reviewcut
+  echo push 완료: https://github.com/dqd2134-create/skkeiiiddd512
 )
 pause

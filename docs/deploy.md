@@ -1,12 +1,12 @@
 # 로그인 후 배포 체크리스트 (남은 것만)
 
-> 로컬 세팅(2026-12-27 완료): git 저장소 초기화(`main`), 첫 커밋, 원격 `origin` = `https://github.com/dqd2134-create/reviewcut.git`, PortableGit 설치, `CNAME` = `reviewcut.kr`, `.nojekyll`, `site.config.json` 도메인 입력.
+> 로컬 세팅(2026-12-27 완료): git 저장소 초기화(`main`), 첫 커밋, 원격 `origin` = `https://github.com/dqd2134-create/skkeiiiddd512.git`, PortableGit 설치, `CNAME` = `reviewcut.kr`, `.nojekyll`, `site.config.json` 도메인 입력.
 > 아래 4단계는 각각 로그인만 되어 있으면 2~3분이면 끝난다.
 
 ## 0. 저장소 만들기 (GitHub, 로그인 후)
 
 - 정확한 이름/설정: 이름 `reviewcut` · **Public** · README **Off** · .gitignore **No** · license **No**
-- 주소가 `https://github.com/dqd2134-create/reviewcut` 인지 확인
+- 주소가 `https://github.com/dqd2134-create/skkeiiiddd512` 인지 확인
 
 ## 1. 첫 push (PC 터미널)
 
@@ -39,7 +39,7 @@ cd C:\Users\dqd21\.superbot\spaces\sp_my5lbjcczxs8lb\work\reviewcut
 
 ## 4. Cloudflare Pages (`go.reviewcut.kr` 단축링크 + OG 카드)
 
-- Workers & Pages → **Create** → **Pages** → **Connect to Git** → `dqd2134-create/reviewcut` 선택
+- Workers & Pages → **Create** → **Pages** → **Connect to Git** → `dqd2134-create/skkeiiiddd512` 선택
 - 설정:
   - Project name: `reviewcut-go`
   - Framework preset: **None**
