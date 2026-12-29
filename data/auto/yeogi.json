@@ -1,37 +1,20 @@
 [
   {
-    "key": "70544",
-    "id": "yg_70544",
-    "title": "엘시티(LCT) 레지던스 와이컬렉션 · 객실",
-    "price": 548788,
-    "orig": 1088000,
-    "disc": 50,
-    "reviews": 467,
+    "key": "9854",
+    "id": "yg_9854",
+    "title": "힐튼 경주 · 객실",
+    "price": 165600,
+    "orig": 200000,
+    "disc": 17,
+    "reviews": 10783,
     "rating": 4.7,
-    "img": "https://image.withstatic.com/389/192/417/d74d921edc92403d876cf444f4ba66e6.jpg",
-    "url": "https://www.yeogi.com/domestic-accommodations/70544",
+    "img": "https://image.withstatic.com/83/142/160/7d8333172cc64112aa8d489e9dfdbd47.jpg",
+    "url": "https://www.yeogi.com/domestic-accommodations/9854",
     "cat": "travel",
     "platform": "여기어때 마케팅 파트너",
-    "note": "레지던스 · 호텔 · 해운대구 · 해운대해수욕장 도보 1분",
+    "note": "블랙 · 5성급 · 호텔 · 경주시 · 보문관광단지 부근",
     "rank": 1,
-    "addedAt": "2026-12-29T02:04:45.563Z"
-  },
-  {
-    "key": "57942",
-    "id": "yg_57942",
-    "title": "해운대 썬클라우드 호텔 · 객실",
-    "price": 91390,
-    "orig": 100000,
-    "disc": 9,
-    "reviews": 1753,
-    "rating": 4.5,
-    "img": "https://image.withstatic.com/441/144/58/1cf909be885c46a498d15c51ef827402.png",
-    "url": "https://www.yeogi.com/domestic-accommodations/57942",
-    "cat": "travel",
-    "platform": "여기어때 마케팅 파트너",
-    "note": "레지던스 · 호텔 · 해운대구 · 해운대해수욕장 도보 1분",
-    "rank": 2,
-    "addedAt": "2026-12-29T02:04:45.563Z"
+    "addedAt": "2026-12-29T10:02:21.784Z"
   },
   {
     "key": "49868",
@@ -40,32 +23,32 @@
     "price": 20500,
     "orig": 23000,
     "disc": 11,
-    "reviews": 7461,
+    "reviews": 7466,
     "rating": 4.7,
     "img": "https://image.withstatic.com/195/133/80/da2eaf1cfba646ca9cfeb8d6bf9d6e5d.jpg",
     "url": "https://www.yeogi.com/domestic-accommodations/49868",
     "cat": "travel",
     "platform": "여기어때 마케팅 파트너",
     "note": "모텔 · 경전철의정부역1번출구 도보 3분",
-    "rank": 3,
-    "addedAt": "2026-12-29T02:04:45.563Z"
+    "rank": 2,
+    "addedAt": "2026-12-29T10:02:21.784Z"
   },
   {
     "key": "895",
     "id": "yg_895",
     "title": "길동 MARI-마리 · 대실 B-타입(카운터에서 B타입 꼭 말씀해주세요,OTT 시청가능)",
-    "price": 22500,
-    "orig": 25000,
-    "disc": 10,
-    "reviews": 7404,
+    "price": 37500,
+    "orig": 40000,
+    "disc": 6,
+    "reviews": 7401,
     "rating": 4.7,
     "img": "https://image.withstatic.com/9/8/94/1696999135d148d494bb26771ebf9d9b.jpg",
     "url": "https://www.yeogi.com/domestic-accommodations/895",
     "cat": "travel",
     "platform": "여기어때 마케팅 파트너",
     "note": "모텔 · 길동역 도보 3분",
-    "rank": 4,
-    "addedAt": "2026-12-29T02:04:45.563Z"
+    "rank": 3,
+    "addedAt": "2026-12-29T10:02:21.784Z"
   },
   {
     "key": "79537",
@@ -81,8 +64,8 @@
     "cat": "travel",
     "platform": "여기어때 마케팅 파트너",
     "note": "레지던스 · 호텔 · 여수시 · 해변공원 도보 5분",
-    "rank": 5,
-    "addedAt": "2026-12-29T02:04:45.563Z"
+    "rank": 4,
+    "addedAt": "2026-12-29T10:02:21.784Z"
   },
   {
     "key": "49688",
@@ -91,15 +74,15 @@
     "price": 189051,
     "orig": 203280,
     "disc": 7,
-    "reviews": 8096,
+    "reviews": 8097,
     "rating": 4.6,
     "img": "https://image.withstatic.com/194/357/461/ccf578228d59481187d11fff79e5af2f.jpg",
     "url": "https://www.yeogi.com/domestic-accommodations/49688",
     "cat": "travel",
     "platform": "여기어때 마케팅 파트너",
     "note": "블랙 · 호텔 · 강릉시 · 강문해변 차량 2분",
-    "rank": 6,
-    "addedAt": "2026-12-29T02:04:45.563Z"
+    "rank": 5,
+    "addedAt": "2026-12-29T10:02:21.784Z"
   },
   {
     "key": "4453",
@@ -115,31 +98,31 @@
     "cat": "travel",
     "platform": "여기어때 마케팅 파트너",
     "note": "모텔 · 수원역 도보 5분",
-    "rank": 7,
-    "addedAt": "2026-12-29T02:04:45.563Z"
+    "rank": 6,
+    "addedAt": "2026-12-29T10:02:21.784Z"
   },
   {
     "key": "3834",
     "id": "yg_3834",
-    "title": "신촌 림 · 대실 랜덤배정(주차불가,LG65인치 스마트tv, 넷플릭스 시청가능)",
-    "price": 17500,
-    "orig": 20000,
-    "disc": 13,
-    "reviews": 5945,
+    "title": "신촌 림 · 대실 늦잠자는방(넷플릭스,LG65인치 스마트tv,대실만 주차불가)",
+    "price": 37500,
+    "orig": 40000,
+    "disc": 6,
+    "reviews": 5944,
     "rating": 4.5,
     "img": "https://image.withstatic.com/217/407/275/66e041f9960c405381005b411c6335dc.jpg",
     "url": "https://www.yeogi.com/domestic-accommodations/3834",
     "cat": "travel",
     "platform": "여기어때 마케팅 파트너",
     "note": "모텔 · 신촌역 도보 4분",
-    "rank": 8,
-    "addedAt": "2026-12-29T02:04:45.563Z"
+    "rank": 7,
+    "addedAt": "2026-12-29T10:02:21.784Z"
   },
   {
     "key": "48951",
     "id": "yg_48951",
     "title": "세인트존스 호텔 · 객실",
-    "price": 156780,
+    "price": 198000,
     "orig": 0,
     "disc": 0,
     "reviews": 12280,
@@ -149,8 +132,8 @@
     "cat": "travel",
     "platform": "여기어때 마케팅 파트너",
     "note": "블랙 · 호텔 · 강릉시 · 강릉 강문해변 앞",
-    "rank": 9,
-    "addedAt": "2026-12-29T02:04:45.563Z"
+    "rank": 8,
+    "addedAt": "2026-12-29T10:02:21.784Z"
   },
   {
     "key": "4478",
@@ -159,23 +142,23 @@
     "price": 22490,
     "orig": 24990,
     "disc": 10,
-    "reviews": 16045,
+    "reviews": 16048,
     "rating": 4.7,
     "img": "https://image.withstatic.com/property/2026/11/18/16/163fccb8fc7f430eab5155477c235ad5.png",
     "url": "https://www.yeogi.com/domestic-accommodations/4478",
     "cat": "travel",
     "platform": "여기어때 마케팅 파트너",
     "note": "모텔 · 인천터미널역 도보 14분",
-    "rank": 10,
-    "addedAt": "2026-12-29T02:04:45.563Z"
+    "rank": 9,
+    "addedAt": "2026-12-29T10:02:21.784Z"
   },
   {
     "key": "65523",
     "id": "yg_65523",
-    "title": "종로 K-World-종로 3가 · 대실 디럭스 트윈 - 주차불가, 인원 추가 유료(랜덤배정)",
-    "price": 32000,
-    "orig": 35000,
-    "disc": 9,
+    "title": "종로 K-World-종로 3가 · 숙박 디럭스 더블 - 주차불가(랜덤배정)",
+    "price": 50000,
+    "orig": 60000,
+    "disc": 17,
     "reviews": 7092,
     "rating": 4.7,
     "img": "https://image.withstatic.com/177/404/146/77401c4a9ebe45fd8db97fd824e2bd1e.jpg",
@@ -183,33 +166,33 @@
     "cat": "travel",
     "platform": "여기어때 마케팅 파트너",
     "note": "모텔 · 종로3가역 도보 3분",
-    "rank": 11,
-    "addedAt": "2026-12-29T02:04:45.563Z"
+    "rank": 10,
+    "addedAt": "2026-12-29T10:02:21.784Z"
   },
   {
     "key": "145",
     "id": "yg_145",
     "title": "신촌 어반노드-urbannord · 대실 Compact Mini",
-    "price": 25000,
+    "price": 27500,
     "orig": 35000,
-    "disc": 29,
-    "reviews": 2091,
+    "disc": 21,
+    "reviews": 2092,
     "rating": 4.7,
     "img": "https://image.withstatic.com/property/2025/12/22/af/afa51bafa99b49bfb058be8f6d94107a.png",
     "url": "https://www.yeogi.com/domestic-accommodations/145",
     "cat": "travel",
     "platform": "여기어때 마케팅 파트너",
     "note": "모텔 · 신촌역 도보 4분",
-    "rank": 12,
-    "addedAt": "2026-12-29T02:04:45.563Z"
+    "rank": 11,
+    "addedAt": "2026-12-29T10:02:21.784Z"
   },
   {
     "key": "965",
     "id": "yg_965",
     "title": "잠실 체리 · 대실 스탠다드(도보전용, 금연)",
-    "price": 27500,
-    "orig": 30000,
-    "disc": 8,
+    "price": 22500,
+    "orig": 25000,
+    "disc": 10,
     "reviews": 4665,
     "rating": 4.8,
     "img": "https://image.withstatic.com/property/2025/07/09/bc/bc072a8013df4bb38b7d27e3c1efb053.jpg",
@@ -217,8 +200,8 @@
     "cat": "travel",
     "platform": "여기어때 마케팅 파트너",
     "note": "모텔 · 잠실(송파구청)역 도보 7분",
-    "rank": 13,
-    "addedAt": "2026-12-29T02:04:45.563Z"
+    "rank": 12,
+    "addedAt": "2026-12-29T10:02:21.784Z"
   },
   {
     "key": "46156",
@@ -234,25 +217,25 @@
     "cat": "travel",
     "platform": "여기어때 마케팅 파트너",
     "note": "모텔 · 인천터미널역 도보 13분",
-    "rank": 14,
-    "addedAt": "2026-12-29T02:04:45.563Z"
+    "rank": 13,
+    "addedAt": "2026-12-29T10:02:21.784Z"
   },
   {
     "key": "57920",
     "id": "yg_57920",
     "title": "성신여대역 RG · 대실 일반실 도보전용",
-    "price": 22500,
-    "orig": 25000,
-    "disc": 10,
-    "reviews": 3740,
+    "price": 27500,
+    "orig": 30000,
+    "disc": 8,
+    "reviews": 3742,
     "rating": 4.6,
     "img": "https://image.withstatic.com/property/2025/07/11/ea/ea45d754653d49fc8429f3bbafd2d7dd.jpg",
     "url": "https://www.yeogi.com/domestic-accommodations/57920",
     "cat": "travel",
     "platform": "여기어때 마케팅 파트너",
     "note": "모텔 · 성신여대입구역 도보 6분",
-    "rank": 15,
-    "addedAt": "2026-12-29T02:04:45.563Z"
+    "rank": 14,
+    "addedAt": "2026-12-29T10:02:21.784Z"
   },
   {
     "key": "50263",
@@ -268,8 +251,8 @@
     "cat": "travel",
     "platform": "여기어때 마케팅 파트너",
     "note": "모텔 · 종합운동장역 도보 6분",
-    "rank": 16,
-    "addedAt": "2026-12-29T02:04:45.563Z"
+    "rank": 15,
+    "addedAt": "2026-12-29T10:02:21.784Z"
   },
   {
     "key": "688",
@@ -285,7 +268,7 @@
     "cat": "travel",
     "platform": "여기어때 마케팅 파트너",
     "note": "모텔 · 역삼역 도보 5분",
-    "rank": 17,
-    "addedAt": "2026-12-29T02:04:45.563Z"
+    "rank": 16,
+    "addedAt": "2026-12-29T10:02:21.784Z"
   }
 ]
