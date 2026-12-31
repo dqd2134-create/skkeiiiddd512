@@ -16,7 +16,7 @@
 | `robots.txt` · `sitemap.xml` · `ads.txt` | 검색/광고 설정 파일 (`ads.txt`는 승인 후 pub ID로 교체) |
 | `functions/_middleware.js` | `go.reviewcut.kr/{slug}` → `data/deals.json`에서 OG 조립 후 랜딩으로 리다이렉트 (애드센스 0) |
 | `scripts/draft.mjs` | 스레드 수동 게시용 대본(A/B안+첫 댓글) + 카드 이미지 PNG(1080×1350 / `--ratio=1:1`) |
-| `scripts/auto_collect.mjs` | **자동수집**: 오늘의집(인기상품) · 올리브영(판매랭킹+상세 리뷰수/평점) · 여기어때(국내숙소) → `data/auto/*.json` |
+| `scripts/auto_collect.mjs` | **자동수집**: 오늘의집(인기상품) · 올리브영(판매랭킹+상세 리뷰수/평점) · 여기어때(국내숙소) · **네이버 브랜드커넥트(쇼핑 커넥트 상품찾기 + 링크 발급/복사)** → `data/auto/*.json` |
 | `scripts/browser.mjs` | 자동수집용 Chrome 제어(창 숨김 headful, CDP). Chrome 없으면 올리브영/여기어때만 건너뜀 |
 | `scripts/collect.mjs` | 쿠팡 Open API(키 있을 때) + 자동/수동 피드 + `data/reviews.json` 병합 → `data/items.json` |
 | `scripts/pick.mjs` | 앵커 1 + 생필품 2 + 다른 플랫폼 1 → `data/deals.json`, `out/cards/`, `out/threads/` |
@@ -40,8 +40,13 @@
 | 애드센스(승인 후) | `site.config.json` 의 `adsenseClient`(`ca-pub-…`), `adsenseSlot` | 채우면 `.ad` 자리에 광고 코드 자동 삽입. `ads.txt`도 같이 수정 |
 | 스레드 게시 | **수동** — `npm run draft -- 1` 로 대본+카드 이미지 뽑아서 앱에 붙여넣기 | (자동 게시는 `THREADS_USER_ID`/`THREADS_ACCESS_TOKEN` 넣으면 선택 사용) |
 
-자동수집이 붙는 피드: `ohou`(오늘의집) · `oliveyoung` · `yeogi`.
-수동만 있는 피드: `naver-brand` · `naver-travel` · `brandconnect` · `toss`.
+자동수집이 붙는 피드: `ohou`(오늘의집) · `oliveyoung` · `yeogi` · `brandconnect`(네이버 쇼핑 커넥트).
+수동만 있는 피드: `naver-brand` · `naver-travel` · `toss`.
+
+- **브랜드커넥트 자동수집**은 PC의 전용 크롬 프로필(`%LOCALAPPDATA%\\reviewcut\\naver-profile`)에 네이버 로그인이 돼 있어야 돈다. 프로필 경로를 바꾸려면 `RC_NAVER_PROFILE`, 크리에이터 ID를 바꾸려면 `BRANDCONNECT_CREATOR` 환경변수.
+  - 상품 카드 60개 중 `--limit`(기본 12)개를 상세페이지에서 '링크 발급/복사' 클릭 → 클립보드의 `naver.me/…` 링크를 그대로 `url` 로 저장.
+  - GitHub Actions(Ubuntu)에는 이 프로필이 없어서 brandconnect는 건너뛰고, PC 스케줄러가 받은 `data/auto/brandconnect.json` 을 그대로 씀(14일 TTL).
+  - 로그인이 풀리면 `brandconnect 실패: … 로딩 실패` 로그가 남고 이전 수집분이 유지됨 → 전용 프로필 창에서 다시 QR 로그인.
 
 ## 매일 자동 실행
 

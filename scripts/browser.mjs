@@ -32,11 +32,11 @@ function freePort() {
 }
 
 // fn(page) 실행 후 정리. page: { goto(url, check, ms), eval(expr), html(), url() }
-export async function withChrome(fn) {
+export async function withChrome(fn, opts = {}) {
   const chrome = findChrome();
   if (!chrome) return null;
   const port = await freePort();
-  const profile = process.env.RC_CHROME_PROFILE || path.join(os.tmpdir(), "reviewcut-chrome-profile");
+  const profile = opts.profile || process.env.RC_CHROME_PROFILE || path.join(os.tmpdir(), "reviewcut-chrome-profile");
   const args = [
     "--no-first-run", "--no-default-browser-check", `--remote-debugging-port=${port}`,
     `--user-data-dir=${profile}`, "--window-size=480,900", "--window-position=-32000,-32000",
@@ -63,6 +63,17 @@ export async function withChrome(fn) {
     const send = (method, params = {}) => new Promise((res) => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params })); });
     await send("Page.enable");
     const page = {
+      send,
+      async focus() { await send("Page.bringToFront"); await send("Emulation.setFocusEmulationEnabled", { enabled: true }).catch(() => {}); },
+      async grantClipboard(origin) { await send("Browser.grantPermissions", { origin, permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"] }).catch(() => {}); },
+      async readClipboard() {
+        for (let i = 0; i < 8; i++) {
+          const v = await page.eval("navigator.clipboard.readText().then(t => t).catch(e => 'ERR:' + e.message)");
+          if (v && !String(v).startsWith("ERR:")) return String(v);
+          await sleep(250);
+        }
+        return "";
+      },
       async eval(expression) {
         const r = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
         return r.result?.result?.value;

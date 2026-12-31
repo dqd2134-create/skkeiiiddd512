@@ -81,7 +81,7 @@ function tracked(it) {
   } catch { return url; }
 }
 
-const GO_LABEL = { toss: "토스에서 보기", oliveyoung: "올리브영에서 보기", ohou: "오늘의집에서 보기", yeogi: "여기어때에서 보기" };
+const GO_LABEL = { toss: "토스에서 보기", oliveyoung: "올리브영에서 보기", ohou: "오늘의집에서 보기", yeogi: "여기어때에서 보기", brandconnect: "네이버에서 보기" };
 function goLabel(it) {
   return GO_LABEL[it.src] || (String(it.src || "").startsWith("naver") ? "네이버에서 보기" : "쿠팡에서 보기");
 }

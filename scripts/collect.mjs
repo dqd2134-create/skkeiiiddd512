@@ -32,7 +32,7 @@ const SOURCES = [
 const FEEDS = [
   { file: "naver-brand.json", src: "naver-bc", platform: "네이버 브랜드커넥트", cat: "brand", ttlHours: 24 * 14 },
   { file: "naver-travel.json", src: "naver-travel", platform: "네이버 여행커넥트", cat: "travel", ttlHours: 24 * 7 },
-  { file: "brandconnect.json", src: "brandconnect", platform: "브랜드커넥트", cat: "brand", ttlHours: 24 * 14 },
+  { file: "brandconnect.json", auto: "brandconnect.json", src: "brandconnect", platform: "네이버 쇼핑 커넥트", cat: "brand", ttlHours: 24 * 14 },
   { file: "oliveyoung.json", auto: "oliveyoung.json", src: "oliveyoung", platform: "올리브영 쇼핑 큐레이터", cat: "beauty", ttlHours: 24 * 14 },
   { file: "ohou.json", auto: "ohou.json", src: "ohou", platform: "오늘의집 큐레이터", cat: "home", ttlHours: 24 * 14 },
   { file: "yeogi.json", auto: "yeogi.json", src: "yeogi", platform: "여기어때 마케팅 파트너", cat: "travel", ttlHours: 24 * 7 },
@@ -120,6 +120,7 @@ function feedItems(now) {
     rows.forEach((r, i) => {
       const title = String(r.title || "").trim();
       if (!title || !r.url) return;
+      if (/example\.com|AF0000000|example123|\/example\//i.test(String(r.url))) return; // 예시 자리표시자 링크 제외
       const added = r.addedAt ? Date.parse(r.addedAt) : now;
       if (now - added > f.ttlHours * 3600 * 1000) return;
       const price = Number(r.price) || 0;

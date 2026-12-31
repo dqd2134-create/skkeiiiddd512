@@ -2,9 +2,11 @@
 //  - ohou:      https://ohou.se/store?sort=ranking  (__NEXT_DATA__ 인기상품 카드, 일반 fetch)
 //  - oliveyoung: https://www.oliveyoung.co.kr/store/main/getBestList.do (Chrome headful + 상세페이지 리뷰수/평점)
 //  - yeogi:     https://www.yeogi.com/domestic-accommodations (Chrome headful + __NEXT_DATA__)
+//  - brandconnect: https://brandconnect.naver.com/{creator}/affiliate/products (로그인 프로필 naver-profile, 상세 '링크 발급/복사' → 클립보드)
 // 제휴 링크가 상품별로 따로 필요하면 data/affiliates.json 에 상품키→제휴링크 를 넣으면 그걸 url 로 씀.
-// 사용: node scripts/auto_collect.mjs [ohou,oliveyoung,yeogi] [--limit=12]
+// 사용: node scripts/auto_collect.mjs [ohou,oliveyoung,yeogi,brandconnect] [--limit=12]
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { DATA, ROOT, readJson, writeJson } from "./lib.mjs";
 import { withChrome } from "./browser.mjs";
@@ -164,6 +166,88 @@ function collectYeogiFromHtml(html) {
   return rows;
 }
 
+// ── 네이버 브랜드커넥트(쇼핑 커넥트): 로그인된 전용 프로필(naver-profile)의 '상품 찾기'
+//    카드(제목·가격·리뷰·평점·수수료) 파싱 → 상세페이지의 '링크 발급/복사' 클릭 → 클립보드에서 링크(naver.me/…) 획득
+const BC_CREATOR = process.env.BRANDCONNECT_CREATOR || "1014000140879168";
+const BC_BASE = `https://brandconnect.naver.com/${BC_CREATOR}`;
+const BC_PROFILE = process.env.RC_NAVER_PROFILE || path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local"), "reviewcut", "naver-profile");
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const bcCat = (title, labels) => {
+  const t = `${title} ${labels.join(" ")}`;
+  if (/여행|숙소|호텔|티켓|이심|eSIM|유심/i.test(t)) return "travel";
+  if (/세럼|크림|화장|뷰티|마스크|샴푸|퍼퓸|디퓨저|핸드워시|칫솔|에센스/.test(t)) return "beauty";
+  if (/햇반|한우|단백|음료|푸드|식품|육회|치즈|커피/.test(t)) return "food";
+  return "brand";
+};
+
+function parseBcCard({ href, text, img }) {
+  const key = (String(href || "").match(/\/affiliate\/products\/(\d+)/) || [])[1];
+  const lines = String(text || "").split("\n").map((s) => s.trim()).filter(Boolean);
+  if (!key || lines.length < 4) return null;
+  const flat = lines.join("\n");
+  const title = lines[lines.length - 3];
+  const rating = num(lines[lines.length - 2]);
+  const reviews = num((flat.match(/리뷰\s*([\d,]+)/) || [])[1]);
+  const commission = num((flat.match(/수수료\s*(\d+(?:\.\d+)?)\s*%/) || [])[1]);
+  const orig = num((flat.match(/판매가\s*([\d,]+)\s*원?/) || [])[1]);
+  const sale = num((flat.match(/할인가\s*([\d,]+)/) || [])[1]);
+  const price = sale || num((flat.match(/([\d,]+)\s*\n?\s*원(?:\n|$)/) || [])[1]);
+  if (!title || !price) return null;
+  const disc = num((flat.match(/할인율\s*(\d+)\s*%/) || [])[1]) || (orig > price ? Math.round((1 - price / orig) * 100) : 0);
+  const labels = lines.slice(0, lines.indexOf(title)).filter((s) => !/수수료|판매가|할인|원$|^[\d,.]+$|^%$|^NEW$/.test(s));
+  const cat = bcCat(title, labels);
+  return {
+    key,
+    id: `bc_${key}`,
+    title,
+    price,
+    orig: orig > price ? orig : 0,
+    disc,
+    reviews,
+    rating,
+    commission,
+    img: img || "",
+    cat,
+    platform: "네이버 쇼핑 커넥트",
+    note: `브랜드커넥트 쇼핑커넥트 · 수수료 ${commission}%`,
+    addedAt: new Date().toISOString(),
+  };
+}
+
+async function collectBrandconnect(page) {
+  const ok = await page.goto(`${BC_BASE}/affiliate/products`,
+    `document.body.innerText.includes("상품 찾기") && document.querySelectorAll('a[href*="/affiliate/products/"]').length > 3`, 30000, 2500);
+  if (!ok) throw new Error("브랜드커넥트 상품찾기 로딩 실패 (로그인 만료?)");
+  await wait(1500);
+  const raw = await page.eval(`JSON.stringify(Array.from(document.querySelectorAll('a[href]')).filter(a => /\\/affiliate\\/products\\/\\d+$/.test(a.getAttribute('href') || '')).map(a => { const im = a.querySelector('img'); return { href: a.getAttribute('href'), text: a.innerText, img: im ? (im.getAttribute('data-src') || im.getAttribute('src') || '') : '' }; }))`);
+  const cards = JSON.parse(raw || "[]").map(parseBcCard).filter(Boolean);
+  if (!cards.length) throw new Error("브랜드커넥트 상품 카드 0개");
+  await page.focus();
+  await page.grantClipboard("https://brandconnect.naver.com");
+  const rows = [];
+  for (const c of cards.slice(0, Math.min(LIMIT, cards.length))) {
+    let url = "";
+    try {
+      const before = await page.readClipboard();
+      const ok2 = await page.goto(`${BC_BASE}/affiliate/products/${c.key}`,
+        `document.body.innerText.includes("링크 발급") || document.body.innerText.includes("링크 복사")`, 25000, 1000);
+      if (ok2) {
+        const clicked = await page.eval("(() => { const b = Array.from(document.querySelectorAll('button')).find(x => /링크\\s*(발급|복사)/.test((x.innerText || '').trim())); if (!b) return false; b.click(); return true; })()");
+        if (clicked) {
+          for (let i = 0; i < 10; i++) {
+            await wait(350);
+            const clip = await page.readClipboard();
+            if (/^https?:\/\/(naver\.me|brandconnect\.naver\.com|link\.naver)/.test(clip)) { url = clip; break; }
+          }
+        }
+      }
+    } catch (e) { console.error(`  brandconnect 링크 ${c.key} 실패: ${e.message}`); }
+    rows.push({ ...c, url: url || affUrl("brandconnect", c.key, `${BC_BASE}/affiliate/products/${c.key}`), rank: rows.length + 1 });
+  }
+  return rows;
+}
+
 async function main() {
   const want = (s) => !onlySet || onlySet.has(s);
   const summary = {};
@@ -195,6 +279,15 @@ async function main() {
       }
     });
     if (ran === null) console.error("Chrome 없음 → oliveyoung/yeogi 건너뜀");
+  }
+  if (want("brandconnect")) {
+    if (!fs.existsSync(BC_PROFILE)) console.error(`brandconnect: 로그인 프로필 없음 (${BC_PROFILE}) → 먼저 새 창에서 로그인 필요`);
+    else {
+      const ran = await withChrome(async (page) => {
+        try { save("brandconnect", await collectBrandconnect(page)); } catch (e) { console.error("brandconnect 실패:", e.message); }
+      }, { profile: BC_PROFILE });
+      if (ran === null) console.error("Chrome 없음 → brandconnect 건너뜀");
+    }
   }
 
   for (const [src, n] of Object.entries(summary)) {
