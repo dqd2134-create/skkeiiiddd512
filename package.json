@@ -15,6 +15,7 @@
     "draft": "node scripts/draft.mjs",
     "threads:dry": "node scripts/threads_post.mjs",
     "threads:post": "node scripts/threads_post.mjs --post",
-    "deploy:go": "node scripts/deploy_go.mjs"
+    "deploy:go": "node scripts/deploy_go.mjs",
+    "kakao": "node scripts/kakao_card.mjs"
   }
 }
