@@ -3,7 +3,7 @@
 //       최근 3일 올린 상품은 제외, 리뷰 100개 미만 제외
 import fs from "node:fs";
 import path from "node:path";
-import { DATA, OUT, ROOT, SITE_URL, GO_BASE, readJson, writeJson, kstYmd, kstLabel, fmt, slugFor, trackedUrl, cutOf, disclosureFor, DISCLOSURE_ALL } from "./lib.mjs";
+import { DATA, OUT, ROOT, SITE_URL, GO_BASE, ROOM_DESC, ROOM_TAGS, readJson, writeJson, kstYmd, kstLabel, fmt, slugFor, trackedUrl, cutOf, disclosureFor, DISCLOSURE_ALL } from "./lib.mjs";
 
 const YMD = kstYmd();
 const LABEL = kstLabel();
@@ -66,6 +66,8 @@ for (const d of today) {
     `🔗 ${d.go}`,
     `✔️ 카드 할인·쿠폰 적용 기준 · ${d.platform}`,
     `📌 ${discl}`,
+    `💬 ${ROOM_DESC}`,
+    ROOM_TAGS,
   ].join("\n"));
   threads.push({
     slug: d.slug,

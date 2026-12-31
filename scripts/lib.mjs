@@ -12,6 +12,9 @@ export const SITE = (() => {
 })();
 export const SITE_URL = String(SITE.siteUrl || "https://reviewcut.kr").replace(/\/+$/, "");
 export const GO_BASE = String(SITE.goBase || "https://go.reviewcut.kr").replace(/\/+$/, "");
+// 오픈채팅방 소개 한 줄 · 검색 태그 (카톡 카드 하단에 자동으로 붙음)
+export const ROOM_DESC = String(SITE.roomDesc || "리뷰 100·500·1000컷 통과한 최저가만 · 하루 4번 갱신 · 오늘 픽 전체 → reviewcut.kr");
+export const ROOM_TAGS = String(SITE.roomTags || "#핫딜 #최저가 #특가 #생필품 #리뷰컷");
 
 export function readJson(file, fallback) {
   try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return fallback; }

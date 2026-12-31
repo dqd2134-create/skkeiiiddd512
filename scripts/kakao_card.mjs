@@ -50,11 +50,15 @@ if (!idxArg) {
 }
 
 const n = Number(idxArg);
-const card = cards[n - 1];
+let card = cards[n - 1];
 if (!card) {
   console.error('번호가 범위를 벗어났어요 (1~' + cards.length + ')');
   process.exit(1);
 }
+// 소개 한 줄·태그가 없는 옛 카드에도 자동으로 붙임
+const roomDesc = cfg.roomDesc || '리뷰 100·500·1000컷 통과한 최저가만 · 하루 4번 갱신 · 오늘 픽 전체 → reviewcut.kr';
+const roomTags = cfg.roomTags || '#핫딜 #최저가 #특가 #생필품 #리뷰컷';
+if (!card.includes(roomTags)) card += '\n💬 ' + roomDesc + '\n' + roomTags;
 
 // 클립보드 복사 (PowerShell Set-Clipboard, 한글 안전)
 const ps = spawnSync(
