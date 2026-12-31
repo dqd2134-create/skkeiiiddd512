@@ -84,7 +84,7 @@ cd C:\Users\dqd21\.superbot\spaces\sp_my5lbjcczxs8lb\work\reviewcut
 
 - 작업 스케줄러: `ReviewCut Auto AM` 08:50 / `ReviewCut Auto PM` 17:50 → `run_daily.cmd` → 로그 `out/auto.log`
 - 수동 1회: `cd reviewcut; npm run daily`
-- GitHub Actions: `.github/workflows/daily.yml` — 첫 push 후부터 KST 09시대·18시대 자동 (Secrets 없으면 쿠팡만 이전 수집분 유지)
+- GitHub Actions: `.github/workflows/daily.yml` — 첫 push 후부터 KST 09·13·18·22시대 자동 (Secrets 없으면 쿠팡만 이전 수집분 유지)
 
 ## 9. HTTPS — Cloudflare 프록시로 켜둠 (모바일 접속)
 

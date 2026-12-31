@@ -1,16 +1,24 @@
-name: 리뷰컷 일일 수집·선별 (아침·저녁 KST)
+name: 리뷰컷 일일 수집·선별 (하루 4회 KST)
 
 on:
   schedule:
-    # KST 09:17~10:47 / 18:17~19:47 — 30분 간격 4회씩, 중복 가드로 실제 1회만 실행
+    # KST 09:17~10:47 / 13:17~14:47 / 18:17~19:47 / 22:17~23:47 — 30분 간격 4회씩, 중복 가드로 실제 1회만 실행
     - cron: "17 0 * * *"
     - cron: "47 0 * * *"
     - cron: "17 1 * * *"
     - cron: "47 1 * * *"
+    - cron: "17 4 * * *"
+    - cron: "47 4 * * *"
+    - cron: "17 5 * * *"
+    - cron: "47 5 * * *"
     - cron: "17 9 * * *"
     - cron: "47 9 * * *"
     - cron: "17 10 * * *"
     - cron: "47 10 * * *"
+    - cron: "17 13 * * *"
+    - cron: "47 13 * * *"
+    - cron: "17 14 * * *"
+    - cron: "47 14 * * *"
   workflow_dispatch:
     inputs:
       apply:
@@ -39,15 +47,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # 예약 실행 중복 가드: 이번 구간(09시~ / 18시~ KST)에 이미 커밋했으면 skip
+      # 예약 실행 중복 가드: 이번 구간(09 / 13 / 18 / 22시~ KST)에 이미 커밋했으면 skip
       - name: 중복 갱신 막기
         id: guard
         run: |
           last=$(git log -1 --format=%ct --grep='리뷰컷 일일 갱신' -- data/items.json || true)
           h=$(TZ=Asia/Seoul date +%H); h=$((10#$h))
-          if [ $h -ge 18 ]; then start=$(TZ=Asia/Seoul date -d 'today 18:00' +%s)
+          if [ $h -ge 22 ]; then start=$(TZ=Asia/Seoul date -d 'today 22:00' +%s)
+          elif [ $h -ge 18 ]; then start=$(TZ=Asia/Seoul date -d 'today 18:00' +%s)
+          elif [ $h -ge 13 ]; then start=$(TZ=Asia/Seoul date -d 'today 13:00' +%s)
           elif [ $h -ge 9 ]; then start=$(TZ=Asia/Seoul date -d 'today 09:00' +%s)
-          else start=$(TZ=Asia/Seoul date -d 'yesterday 18:00' +%s); fi
+          else start=$(TZ=Asia/Seoul date -d 'yesterday 22:00' +%s); fi
           if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$last" ] && [ "$last" -ge "$start" ]; then
             echo "이번 구간에 이미 갱신해서 건너뜀"; echo "skip=true" >> "$GITHUB_OUTPUT"
           else

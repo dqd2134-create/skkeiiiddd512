@@ -24,7 +24,7 @@
 | `scripts/threads_post.mjs` | Meta Threads API 게시 (`--post`, 없으면 미리보기) |
 | `tools/bookmarklet.js` | 상품 페이지에서 제목·가격·리뷰·URL 한 줄 JSON 복사 |
 | `run_daily.cmd` | PC 작업 스케줄러용: 자동수집 → collect --apply → pick |
-| `.github/workflows/daily.yml` | KST 09·18시 자동 실행(수집→선별→스레드→커밋) |
+| `.github/workflows/daily.yml` | KST 09·13·18·22시 자동 실행(수집→선별→스레드→커밋) |
 
 ## 내가 채우는 정보 (이것만)
 
@@ -50,7 +50,7 @@
 
 ## 매일 자동 실행
 
-- **GitHub Actions**: `.github/workflows/daily.yml` (KST 09시대·18시대, 중복 가드). `data/auto/`까지 커밋됨.
+- **GitHub Actions**: `.github/workflows/daily.yml` (KST 09·13·18·22시대, 중복 가드). `data/auto/`까지 커밋됨.
 - **PC 작업 스케줄러**: `run_daily.cmd` 등록(아침 08:50 / 저녁 17:50) → 로그 `out/auto.log`.
   - 올리브영·여기어때는 Cloudflare 봇 차단 때문에 PC의 실제 Chrome(창 숨김 headful)으로 읽음. Chrome 경로가 다르면 `CHROME_PATH` 환경변수.
   - 저장소 루트에서 한 번에: `npm run daily`
