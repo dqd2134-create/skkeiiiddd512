@@ -31,3 +31,22 @@
 ## C. 친구초대 (가볍게 한 줄 섞기)
 
 스픽 · 우버 · 머니워크 · 29CM · 아정당 · 틱톡라이트 — 초대 링크만, 랜딩 "친구초대" 탭 후보.
+
+
+## 자동수집 3종 제휴링크 연결 (`npm run aff`)
+
+자동수집(올리브영·오늘의집·여기어때)은 로그인 없이 돌지만, 링크를 안 넣으면 `data/affiliates.json`이 비어 있어 원본 상품 URL + `utm_source=reviewcut`으로만 나갑니다(수수료 0). 제휴 프로그램 가입 후 상품별 링크를 받아 등록하세요.
+
+```powershell
+npm run aff                                              # 오늘 자동수집 상품 목록 + [상품코드] + 링크 등록 여부
+npm run aff -- ohou 345755 "https://..."                 # 오늘의집 큐레이터 링크 등록
+npm run aff -- oliveyoung A000000248345 "https://..."    # 올리브영 쇼핑 큐레이터 링크 등록
+npm run aff -- yeogi 49868 "https://..."                 # 여기어때 마케팅 파트너 링크 등록
+npm run aff -- ohou 345755 --del                         # 등록 해제(원본 URL로 되돌림)
+```
+
+- 저장 위치: `data/affiliates.json` → `{ "oliveyoung": { "<goodsNo>": "<링크>" }, "ohou": { "<상품번호>": "<링크>" }, "yeogi": { "<숙소번호>": "<링크>" } }`
+- 등록 후 `npm run daily`를 돌리면 자동수집 상품의 `url`이 그 제휴링크로 바뀌고 `utm_source=reviewcut&utm_medium=rc_{슬러그}`가 자동으로 붙습니다.
+- 랭킹이 4회/일 바뀌므로, 그날 픽으로 밀 상품 위주로 등록하면 됩니다. 랭킹에서 빠진 상품의 링크는 그대로 남아 있어도 무해합니다.
+- 토스 쇼핑 쉐어는 자동수집이 없어(공개 상품 목록 없음) 수동 피드입니다: `npm run add -- toss "<쉐어링크>" "상품명" 6480 --orig 9900 --reviews 2140 --rating 4.9` (48시간 노출).
+

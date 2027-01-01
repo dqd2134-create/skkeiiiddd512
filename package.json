@@ -10,6 +10,7 @@
     "collect": "node scripts/collect.mjs",
     "collect:apply": "node scripts/collect.mjs --apply",
     "add": "node scripts/add_manual.mjs",
+    "aff": "node scripts/aff_link.mjs",
     "pick": "node scripts/pick.mjs",
     "daily": "node scripts/auto_collect.mjs && node scripts/collect.mjs --apply && node scripts/pick.mjs && node scripts/deploy_go.mjs",
     "draft": "node scripts/draft.mjs",
