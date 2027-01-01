@@ -55,6 +55,13 @@
   - 올리브영·여기어때는 Cloudflare 봇 차단 때문에 PC의 실제 Chrome(창 숨김 headful)으로 읽음. Chrome 경로가 다르면 `CHROME_PATH` 환경변수.
   - 저장소 루트에서 한 번에: `npm run daily`
 
+## 활성 제휴 소스 / 승인 대기 (`site.config.json` → `pendingSources`)
+
+- **지금 도는 소스**: 쿠팡(Open API) · 네이버 쇼핑 커넥트(브랜드커넥트 자동) · 오늘의집(자동수집) · 토스 쇼핑 쉐어(`data/manual/toss.json`, 48시간 TTL)
+- **승인 대기**: `pendingSources: ["oliveyoung", "yeogi"]` — 수집은 계속되지만 `collect.mjs`와 `index.html`이 랜딩·오늘의 픽에서 자동 제외. 승인되면 배열에서 빼고 커밋하면 끝.
+- **랜딩(네이버 쇼핑 검색 스타일)**: 상단 검색바(`?q=`) · 카테고리 칩(`?cat=`) · 컷 탭(`?cut=`) · 정렬(`?sort=rank|review|disc|low|high|new`) · 40개씩 더 보기.
+- **카테고리 자동 분류**: `scripts/lib.mjs`의 `refineCat(title, base)`이 상품명 키워드로 가전·식품·뷰티·생활·패션·스포츠·반려동물·여행·유아동으로 나눔 (골드박스·브랜드·토스처럼 분류가 섞인 피드에 적용). 표시 이름은 `CAT_LABEL`.
+
 ## 세팅 순서 (도메인만 씌우면 끝)
 
 > 로컬 git 저장소·첫 커밋·origin(`https://github.com/dqd2134-create/skkeiiiddd512.git`)은 이미 세팅됨. 로그인 후 남은 단계는 [`docs/deploy.md`](docs/deploy.md) 참고.

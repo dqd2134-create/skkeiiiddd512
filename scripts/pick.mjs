@@ -3,7 +3,7 @@
 //       최근 3일 올린 상품은 제외, 리뷰 100개 미만 제외
 import fs from "node:fs";
 import path from "node:path";
-import { DATA, OUT, ROOT, SITE_URL, GO_BASE, ROOM_DESC, ROOM_TAGS, readJson, writeJson, kstYmd, kstLabel, fmt, slugFor, trackedUrl, cutOf, disclosureFor, DISCLOSURE_ALL } from "./lib.mjs";
+import { DATA, OUT, ROOT, SITE_URL, GO_BASE, ROOM_DESC, ROOM_TAGS, readJson, writeJson, kstYmd, kstLabel, fmt, slugFor, trackedUrl, cutOf, disclosureFor, DISCLOSURE_ALL, catLabel } from "./lib.mjs";
 
 const YMD = kstYmd();
 const LABEL = kstLabel();
@@ -42,7 +42,7 @@ for (const it of picked) {
   const go = `${GO_BASE}/${slug}`;
   const target = `${SITE_URL}/?cut=${cut}&pid=${encodeURIComponent(it.id)}&slug=${slug}`;
   deals[slug] = {
-    id: it.id, slug, cut, title: it.title, platform: it.platform, src: it.src,
+    id: it.id, slug, cut, title: it.title, platform: it.platform, src: it.src, cat: it.cat,
     price: it.price, orig: it.orig || 0, disc: it.disc || 0,
     reviews: it.reviews, img: it.img || "", target,
     dealUrl: trackedUrl(it, slug), createdAt: new Date().toISOString(),
@@ -64,7 +64,7 @@ for (const d of today) {
     `✅ ${d.title}`,
     `↳ 리뷰 ${fmt(d.reviews)}개 통과 (${d.cut}컷) · ${head} 🚨`,
     `🔗 ${d.go}`,
-    `✔️ 카드 할인·쿠폰 적용 기준 · ${d.platform}`,
+    `✔️ 카드 할인·쿠폰 적용 기준 · ${d.platform} · ${catLabel(d.cat)}`,
     `📌 ${discl}`,
     `💬 ${ROOM_DESC}`,
     ROOM_TAGS,
@@ -78,7 +78,7 @@ for (const d of today) {
       `${head} · ${d.cut}컷 통과`,
       `👉 ${d.go}`,
       "",
-      `#리뷰컷 #핫딜 #${d.cut}컷 #${d.platform.replace(/\s/g, "")}`,
+      `#리뷰컷 #핫딜 #${d.cut}컷 #${catLabel(d.cat).replace(/[·\s]/g, "")} #${d.platform.replace(/\s/g, "")}`,
       `(${discl})`,
     ].join("\n"),
   });

@@ -7,7 +7,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { DATA, ROOT, readJson, writeJson, kstYmd, kstLabel, fmt, parsePack, cutOf } from "./lib.mjs";
+import { DATA, ROOT, readJson, writeJson, kstYmd, kstLabel, fmt, parsePack, cutOf, refineCat, PENDING } from "./lib.mjs";
 
 const ACCESS = process.env.COUPANG_ACCESS_KEY || "";
 const SECRET = process.env.COUPANG_SECRET_KEY || "";
@@ -81,7 +81,7 @@ function coupangItem(src, p, i) {
     id: `cp_${String(p.productId ?? `${src.prefix}_${i + 1}`)}`,
     src: "coupang",
     platform: src.platform,
-    cat: src.cat === "goldbox" ? "goldbox" : src.cat,
+    cat: refineCat(String(p.productName || ""), src.cat),
     title: String(p.productName || "").trim(),
     price,
     orig: orig > price ? orig : 0,
@@ -114,6 +114,7 @@ async function fetchCoupang() {
 function feedItems(now) {
   const out = [];
   for (const f of FEEDS) {
+    if (PENDING.has(f.src)) continue; // 승인 대기 소스는 오늘 픽·랜딩에서 제외
     const manualRows = readJson(path.join(DATA, "manual", f.file), []);
     const autoRows = f.auto ? readJson(path.join(DATA, "auto", f.auto), []) : [];
     const rows = [...(Array.isArray(autoRows) ? autoRows : []), ...(Array.isArray(manualRows) ? manualRows : [])];
@@ -130,7 +131,7 @@ function feedItems(now) {
         id: r.id || `${f.src}_${crypto.createHash("sha1").update(r.url).digest("hex").slice(0, 8)}`,
         src: f.src,
         platform: r.platform || f.platform,
-        cat: r.cat || f.cat,
+        cat: refineCat(title, r.cat || f.cat),
         title,
         price,
         orig: orig > price ? orig : 0,
@@ -154,7 +155,7 @@ async function main() {
   const manual = feedItems(now);
   const cp = await fetchCoupang();
   const coupang = cp === null
-    ? prev.filter((it) => it.src === "coupang") // 키 없으면 지난 수집분 유지
+    ? prev.filter((it) => it.src === "coupang").map((it) => ({ ...it, cat: refineCat(it.title, it.cat) })) // 키 없으면 지난 수집분 유지(카테고리는 재분류)
     : cp;
   const all = [...coupang, ...manual];
   const seen = new Set();
