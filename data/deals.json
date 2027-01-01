@@ -706,6 +706,7 @@
     "title": "코튼리빙 [오늘의집 단독] 13만리뷰!! 10장세트 40수 코마사 호텔컬렉션 200g 수건 타월",
     "platform": "오늘의집 큐레이터",
     "src": "ohou",
+    "cat": "home",
     "price": 34900,
     "orig": 79900,
     "disc": 56,
@@ -713,7 +714,7 @@
     "img": "https://prs.ohouse.com/apne2/any/uploads/productions/v1-574879870922752.png",
     "target": "https://reviewcut.kr/?cut=1000&pid=ohou_345755&slug=289wdqj",
     "dealUrl": "https://ohou.se/productions/345755/selling?utm_source=reviewcut&utm_medium=rc_289wdqj",
-    "createdAt": "2027-01-01T05:10:19.514Z"
+    "createdAt": "2027-01-01T09:59:03.968Z"
   },
   "14a9oa7": {
     "id": "oy_A000000223414",
@@ -738,6 +739,7 @@
     "title": "타카타카 new39컬러 유아KC인증 솔리드/스트라이프패턴 WP워터쉴드 방수매트리스커버 13사이즈",
     "platform": "오늘의집 큐레이터",
     "src": "ohou",
+    "cat": "home",
     "price": 9900,
     "orig": 23900,
     "disc": 59,
@@ -745,7 +747,7 @@
     "img": "https://prs.ohouse.com/apne2/any/uploads/productions/v1-571050813681792.jpg",
     "target": "https://reviewcut.kr/?cut=1000&pid=ohou_107013&slug=2lzehcq",
     "dealUrl": "https://ohou.se/productions/107013/selling?utm_source=reviewcut&utm_medium=rc_2lzehcq",
-    "createdAt": "2027-01-01T05:10:19.514Z"
+    "createdAt": "2027-01-01T09:59:03.968Z"
   },
   "yngwfh9": {
     "id": "bc_810550264480486",
@@ -754,6 +756,7 @@
     "title": "일본유심 5G 무제한 4일 후쿠오카 도쿄 오사카 KDDI 로컬망 유심칩구매",
     "platform": "네이버 쇼핑 커넥트",
     "src": "brandconnect",
+    "cat": "travel",
     "price": 9700,
     "orig": 0,
     "disc": 0,
@@ -761,7 +764,7 @@
     "img": "https://dthumb-phinf.pstatic.net?src=%22https%3A%2F%2Fshop-phinf.pstatic.net%2F20260223_140%2F17718128182085powO_JPEG%2F3514534045833861_149360486.jpg%22&type=brandconnect_f500_500_product",
     "target": "https://reviewcut.kr/?cut=1000&pid=bc_810550264480486&slug=yngwfh9",
     "dealUrl": "https://naver.me/G3vqDwGx?utm_source=reviewcut&utm_medium=rc_yngwfh9",
-    "createdAt": "2027-01-01T05:10:19.514Z"
+    "createdAt": "2027-01-01T09:59:03.968Z"
   },
   "3jwkixm": {
     "id": "ohou_767440",
@@ -846,5 +849,22 @@
     "target": "https://reviewcut.kr/?cut=1000&pid=bc_810550264488676&slug=v6869e7",
     "dealUrl": "https://naver.me/FZoLtISi?utm_source=reviewcut&utm_medium=rc_v6869e7",
     "createdAt": "2027-01-01T09:33:44.158Z"
+  },
+  "2jxdd5u": {
+    "id": "ohou_344496",
+    "slug": "2jxdd5u",
+    "cut": 1000,
+    "title": "바이빔 선데이 사각 사계절 워셔블 거실 러그 카페트 7size 4colors",
+    "platform": "오늘의집 큐레이터",
+    "src": "ohou",
+    "cat": "home",
+    "price": 18900,
+    "orig": 28000,
+    "disc": 32,
+    "reviews": 68113,
+    "img": "https://prs.ohouse.com/apne2/any/uploads/productions/v1-442592466595904.jpg",
+    "target": "https://reviewcut.kr/?cut=1000&pid=ohou_344496&slug=2jxdd5u",
+    "dealUrl": "https://ohou.se/productions/344496/selling?utm_source=reviewcut&utm_medium=rc_2jxdd5u",
+    "createdAt": "2027-01-01T09:59:03.968Z"
   }
 }
